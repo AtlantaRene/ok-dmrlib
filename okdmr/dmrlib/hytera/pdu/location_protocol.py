@@ -191,12 +191,12 @@ class GPSData(BytesInterface):
             + (
                 ""
                 if not self.greenwich_date
-                else self.greenwich_date.strftime("%H:%M:%S ")
+                else self.greenwich_date.strftime("%d.%m.%Y ")
             )
             + (
                 ""
                 if not self.greenwich_time
-                else self.greenwich_time.strftime("%d.%m.%Y ")
+                else self.greenwich_time.strftime("%H:%M:%S ")
             )
             + self.north_south
             + f"{round(float(_lat[:2]) + float(_lat[2:]) / 60.0, 8)} "

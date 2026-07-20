@@ -8,21 +8,21 @@ from okdmr.dmrlib.utils.bytes_interface import BytesInterface
 
 
 class StateType(enum.Enum):
-    location_protocol_state = 8
-    radio_registration_service_state = 17
-    telemetry_protocol_state = 18
-    data_transmit_protocol_state = 19
+    LocationProtocolState = 8
+    RadioRegistrationServiceState = 17
+    TelemetryProtocolState = 18
+    DataTransmitProtocolState = 19
 
 class DataDeliveryResultCode(enum.Enum):
-    ok = 0
-    fail = 1
-    limited_timeout = 4
-    no_ack = 5
-    error_ack = 6
-    repeater_wakeup_fail = 7
-    tx_interrupted = 8
-    tx_deny = 9
-    invalid_params = 10
+    OK = 0
+    FAIL = 1
+    LIMITED_TIMEOUT = 4
+    NO_ACK = 5
+    ERROR_ACK = 6
+    REPEATER_WAKEUP_FAIL = 7
+    TX_INTERRUPTED = 8
+    TX_DENY = 9
+    INVALID_PARAMS = 10
 
 class DataDeliveryState(HDAP):
 
@@ -42,7 +42,7 @@ class DataDeliveryState(HDAP):
         )
         self.opcode = (
             opcode
-            if isinstance(result, int)
+            if isinstance(opcode, int)
             else int.from_bytes(opcode, byteorder="big")
         )
         self.radio_ip: RadioIP = (

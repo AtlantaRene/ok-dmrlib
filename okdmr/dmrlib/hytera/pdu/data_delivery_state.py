@@ -63,7 +63,7 @@ class DataDeliveryState(HDAP):
         return self.specific_service.value.to_bytes(length=2, byteorder="big")
 
     def get_payload(self) -> bytes:
-        raise ValueError(f"LP get_payload not implemented for {self.specific_service}")
+        raise ValueError(f"DDS get_payload not implemented")
 
     @staticmethod
     def from_bytes(

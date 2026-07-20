@@ -75,7 +75,16 @@ class GPSData(BytesInterface):
         direction: Union[bytes, int],
     ):
         self.data_valid: Literal["A", "V"] = data_valid
-        if self.data_valid == 'A':
+        if self.data_valid == 'V':
+            self.greenwich_time=time()
+            self.greenwich_date=date.today()
+            self.latitude=0
+            self.longitude=0
+            self.east_west="E"
+            self.north_south="N"
+            self.speed_knots=0.0
+            self.direction=0
+        else:
             self.greenwich_time: Optional[time] = (
                 greenwich_time
                 if isinstance(greenwich_time, time)
@@ -184,14 +193,11 @@ class GPSData(BytesInterface):
         ).encode("ascii")
 
     def __repr__(self) -> str:
-        if self.data_valid != "A":
-            return "INVALID"
-
         _lat: str = f"{self.latitude:09.4f}"
         _lon: str = f"{self.longitude:010.4f}"
 
         return (
-            ("VALID ")
+            ("VALID " if self.data_valid == "A" else "INVALID ")
             + (
                 ""
                 if not self.greenwich_date

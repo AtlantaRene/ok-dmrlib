@@ -278,7 +278,12 @@ class LocationProtocol(HDAP):
                 self.request_id.to_bytes(length=4, byteorder="big")
                 + self.radio_ip.as_bytes()
             )
-
+        elif opcode == LocationProtocolSpecificService.TriggeredReport:
+            return (
+                self.request_id.to_bytes(length=4, byteorder="big")
+                + self.radio_ip.as_bytes()
+                + self.gpsdata.as_bytes()
+            )
         raise ValueError(f"LP get_payload not implemented for {self.specific_service}")
 
     @staticmethod

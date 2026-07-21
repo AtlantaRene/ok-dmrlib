@@ -282,6 +282,7 @@ class LocationProtocol(HDAP):
             return (
                 self.request_id.to_bytes(length=4, byteorder="big")
                 + self.radio_ip.as_bytes()
+                + bytes(8) # time remaining - 8 bytes of zero's
                 + self.gpsdata.as_bytes()
             )
         raise ValueError(f"LP get_payload not implemented for {self.specific_service}")

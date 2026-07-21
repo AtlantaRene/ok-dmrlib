@@ -278,7 +278,7 @@ class LocationProtocol(HDAP):
                 self.request_id.to_bytes(length=4, byteorder="big")
                 + self.radio_ip.as_bytes()
             )
-        elif opcode == LocationProtocolSpecificService.TriggeredReport:
+        elif self.specific_service == LocationProtocolSpecificService.TriggeredReport:
             return (
                 self.request_id.to_bytes(length=4, byteorder="big")
                 + self.radio_ip.as_bytes()

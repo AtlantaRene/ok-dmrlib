@@ -60,10 +60,7 @@ class DataDeliveryState(HDAP):
         return HyteraServiceType.DDS
 
     def get_opcode(self) -> bytes:
-        return self.specific_service.value.to_bytes(length=2, byteorder="big")
-
-    def get_payload(self) -> bytes:
-        raise ValueError(f"DDS get_payload not implemented")
+        return self.opcode.value.to_bytes(length=2, byteorder="big")
 
     @staticmethod
     def from_bytes(
@@ -92,4 +89,4 @@ class DataDeliveryState(HDAP):
         pass
 
     def __repr__(self) -> str:
-        return f"[DDS {self.state_type.name}] [Radio IP {self.radio_ip}] [OPCODE 0x{self.opcode:04X}] [Result {self.result.name}]"
+        return f"[DataDeliveryState {self.state_type.name}] [Radio IP {self.radio_ip}] [OPCODE 0x{self.opcode:04X}] [Result {self.result.name}]"

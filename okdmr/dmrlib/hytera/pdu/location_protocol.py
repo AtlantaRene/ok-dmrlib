@@ -74,8 +74,8 @@ class GPSData(BytesInterface):
         speed_knots: Union[bytes, float],
         direction: Union[bytes, int],
     ):
-        self.data_valid: Literal["A", "V"] = data_valid
-        if self.data_valid == 'V':
+        self.data_valid = data_valid
+        if self.data_valid != 'A':
             self.greenwich_time=time()
             self.greenwich_date=date.today()
             self.latitude=0

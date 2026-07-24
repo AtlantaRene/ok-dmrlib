@@ -29,8 +29,8 @@ class DataDeliveryState(HDAP):
     def __init__(
         self,
         state_type: Union[int, StateType],
-        opcode: Union[int, bytes],
         radio_ip: Union[bytes, RadioIP],
+        opcode: Union[int, bytes],
         result: Union[int, bytes] = 0,  # 0 = OK, SUCCESS RESULT
         is_reliable: bool = False,
     ):
@@ -74,19 +74,25 @@ class DataDeliveryState(HDAP):
         """
         return DataDeliveryState(
             state_type=data[2:3],
-            opcode=data[9:11],
             radio_ip=data[5:9],
+            opcode=data[9:11],
             result=data[11:12]
         )
 
-
+    // TO DO cleanup hardcoded values
     def as_bytes(self, endian: Literal["big", "little"] = "big") -> bytes:
         """
         Serialize to bytes
         :param endian:
         :return:
         """
-        pass
+        service = b'\11' # placeholder, I am not sure if service should be included.
+        payload = self.radio_ip.as_bytes() + opcode.as_bytes() + self.result.as_bytes()
+        reserved = byte(1)
+        checked = reserved + state_type.as_bytes(1, endian="big") + len(payload).to_bytes(2, byteorder="big") + payload
+        checksum = ~(sum(checked) + 0x33) & 0xff # this is defined elsewhere in the code
+        result = checked + checksum.as_bytes(1, endian="big") + b'\x03' # message end is defined in the code
+        return result
 
     def __repr__(self) -> str:
         return f"[DataDeliveryState {self.state_type.name}] [Radio IP {self.radio_ip}] [OPCODE 0x{self.opcode:04X}] [Result {self.result.name}]"

@@ -79,7 +79,7 @@ class DataDeliveryState(HDAP):
             result=data[11:12]
         )
 
-    // TO DO cleanup hardcoded values
+    # TO DO cleanup hardcoded values
     def as_bytes(self, endian: Literal["big", "little"] = "big") -> bytes:
         """
         Serialize to bytes

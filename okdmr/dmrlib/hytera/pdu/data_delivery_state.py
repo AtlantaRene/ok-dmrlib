@@ -86,12 +86,12 @@ class DataDeliveryState(HDAP):
         :param endian:
         :return:
         """
-        service = b'\11' # placeholder, I am not sure if service should be included.
-        payload = self.radio_ip.as_bytes() + self.opcode.as_bytes() + self.result.as_bytes()
+        # service = HyteraServiceType.DDS.value
         reserved = byte(1)
-        checked = reserved + self.state_type.as_bytes(1, byteorder=endian) + len(payload).to_bytes(2, byteorder=endian) + payload
-        checksum = (~(sum(checked) + 0x33) & 0xff).as_bytes(1, byteorder=endian) # this is defined elsewhere in the code
-        result = checked + checksum + b'\x03' # message end is defined in the code
+        payload = self.radio_ip.as_bytes() + self.opcode.as_bytes(byteorder=endian) + self.result.as_bytes(byteorder=endian)
+        checked = reserved + self.state_type.as_bytes(1) + len(payload).to_bytes(2, byteorder=endian) + payload
+        checksum = HDAP.get_hdap_checksum(checked)
+        result = checked + checksum + HDAP.MSG_END
         return result
 
     def __repr__(self) -> str:

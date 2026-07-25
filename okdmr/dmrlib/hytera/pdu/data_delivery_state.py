@@ -87,11 +87,11 @@ class DataDeliveryState(HDAP):
         :return:
         """
         service = b'\11' # placeholder, I am not sure if service should be included.
-        payload = self.radio_ip.as_bytes() + opcode.as_bytes() + self.result.as_bytes()
+        payload = self.radio_ip.as_bytes() + self.opcode.as_bytes() + self.result.as_bytes()
         reserved = byte(1)
-        checked = reserved + state_type.as_bytes(1, endian="big") + len(payload).to_bytes(2, byteorder="big") + payload
-        checksum = ~(sum(checked) + 0x33) & 0xff # this is defined elsewhere in the code
-        result = checked + checksum.as_bytes(1, endian="big") + b'\x03' # message end is defined in the code
+        checked = reserved + self.state_type.as_bytes(1, byteorder=endian) + len(payload).to_bytes(2, byteorder=endian) + payload
+        checksum = (~(sum(checked) + 0x33) & 0xff).as_bytes(1, byteorder=endian) # this is defined elsewhere in the code
+        result = checked + checksum + b'\x03' # message end is defined in the code
         return result
 
     def __repr__(self) -> str:

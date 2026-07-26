@@ -88,7 +88,7 @@ class DataDeliveryState(HDAP):
         """
         # service = HyteraServiceType.DDS.value
         reserved = byte(1)
-        payload = self.radio_ip.as_bytes() + self.opcode.as_bytes(byteorder=endian) + self.result.as_bytes(byteorder=endian)
+        payload = self.radio_ip.as_bytes() + self.opcode.as_bytes(2, byteorder=endian) + self.result.as_bytes(1, byteorder=endian)
         checked = reserved + self.state_type.as_bytes(1) + len(payload).to_bytes(2, byteorder=endian) + payload
         checksum = HDAP.get_hdap_checksum(checked)
         result = checked + checksum + HDAP.MSG_END
